@@ -157,3 +157,4 @@
 /Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/obj/Debug/net10.0/Xunit.test.pdb
 /Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/obj/Debug/net10.0/Xunit.test.genruntimeconfig.cache
 /Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/obj/Debug/net10.0/ref/Xunit.test.dll
+/Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/obj/Debug/net10.0/Xunit.test.sourcelink.json
