@@ -1,0 +1,13 @@
+using ProfileBook.API.Models;
+using ProfileBook.API.DTOs;
+
+namespace ProfileBook.API.Services
+{
+    public interface IPostService
+    {
+        Task<Post> CreatePostAsync(int userId, CreatePostDto dto);
+        Task<IEnumerable<object>> GetApprovedPostsAsync();
+        Task<IEnumerable<object>> GetPendingPostsAsync();
+        Task<bool> UpdateStatusAsync(int id, string status);
+    }
+}

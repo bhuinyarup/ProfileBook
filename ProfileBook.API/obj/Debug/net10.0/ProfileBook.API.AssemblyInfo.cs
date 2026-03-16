@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProfileBook.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cf72e263880c9d8c9a9906908ad10b5163b9ffd0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1a32ff06bec98bd976ab886ccd35861ba16bdffa")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProfileBook.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProfileBook.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

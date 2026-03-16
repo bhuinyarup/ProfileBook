@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Xunit.test")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cf3ec2a67dd7ee60f09f60ef290d804a0153746b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1a32ff06bec98bd976ab886ccd35861ba16bdffa")]
 [assembly: System.Reflection.AssemblyProductAttribute("Xunit.test")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Xunit.test")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

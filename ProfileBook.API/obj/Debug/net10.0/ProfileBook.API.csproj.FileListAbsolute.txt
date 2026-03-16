@@ -35,10 +35,14 @@
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/Microsoft.IdentityModel.Protocols.dll
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/Microsoft.IdentityModel.Tokens.dll
+/Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/Microsoft.OpenApi.dll
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/Microsoft.SqlServer.Server.dll
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/Microsoft.VisualStudio.SolutionPersistence.dll
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/Mono.TextTemplating.dll
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/Newtonsoft.Json.dll
+/Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/Swashbuckle.AspNetCore.Swagger.dll
+/Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/System.ClientModel.dll
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/System.CodeDom.dll
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/bin/Debug/net10.0/System.Composition.AttributedModel.dll
@@ -139,7 +143,9 @@
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/ProfileBook.API.AssemblyInfoInputs.cache
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/ProfileBook.API.AssemblyInfo.cs
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/ProfileBook.API.csproj.CoreCompileInputs.cache
+/Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/ProfileBook.API.MvcApplicationPartsAssemblyInfo.cs
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/ProfileBook.API.MvcApplicationPartsAssemblyInfo.cache
+/Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/ProfileBook.API.sourcelink.json
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/rjimswa.dswa.cache.json
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
@@ -155,4 +161,3 @@
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/ProfileBook.API.pdb
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/ProfileBook.API.genruntimeconfig.cache
 /Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/ref/ProfileBook.API.dll
-/Users/rupayanbhuinya/Projects/ProfileBookNew/ProfileBook.API/obj/Debug/net10.0/ProfileBook.API.sourcelink.json

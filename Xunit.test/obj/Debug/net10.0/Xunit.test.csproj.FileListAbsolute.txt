@@ -158,3 +158,9 @@
 /Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/obj/Debug/net10.0/Xunit.test.genruntimeconfig.cache
 /Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/obj/Debug/net10.0/ref/Xunit.test.dll
 /Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/obj/Debug/net10.0/Xunit.test.sourcelink.json
+/Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/bin/Debug/net10.0/Castle.Core.dll
+/Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/bin/Debug/net10.0/Microsoft.OpenApi.dll
+/Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/bin/Debug/net10.0/Moq.dll
+/Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/bin/Debug/net10.0/Swashbuckle.AspNetCore.Swagger.dll
+/Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/Users/rupayanbhuinya/Projects/ProfileBookNew/Xunit.test/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll
