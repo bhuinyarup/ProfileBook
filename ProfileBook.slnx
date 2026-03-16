@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ProfileBook.API/ProfileBook.API.csproj" />
+  <Project Path="Xunit.test/Xunit.test.csproj" />
+</Solution>
