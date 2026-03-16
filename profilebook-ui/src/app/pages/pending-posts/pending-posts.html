@@ -1,0 +1,8 @@
+<h2>Pending Posts</h2>
+
+<div *ngFor="let post of posts" style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+  <p><strong>{{ post.user?.fullName }}</strong></p>
+  <p>{{ post.content }}</p>
+  <button (click)="approve(post.postId)">Approve</button>
+  <button (click)="reject(post.postId)">Reject</button>
+</div>

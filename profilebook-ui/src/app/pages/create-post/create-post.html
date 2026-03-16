@@ -1,0 +1,7 @@
+<h2>Create Post</h2>
+<textarea [(ngModel)]="content" placeholder="Write your post"></textarea>
+<br><br>
+<input [(ngModel)]="imageUrl" placeholder="Image URL (optional)">
+<br><br>
+<button (click)="createPost()">Submit</button>
+<p>{{ message }}</p>

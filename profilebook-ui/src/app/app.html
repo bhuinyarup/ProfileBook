@@ -1,0 +1,16 @@
+<h1>ProfileBook</h1>
+
+<div class="alert alert-success text-center">
+Bootstrap is working!
+</div>
+<nav style="margin-bottom:20px;">
+  <a routerLink="/">Home</a> |
+  <a routerLink="/login">Login</a> |
+  <a routerLink="/register">Register</a> |
+  <a routerLink="/create-post">Create Post</a> |
+  <a routerLink="/my-posts">My Posts</a> |
+  <a routerLink="/pending-posts">Pending Posts</a> |
+  <button (click)="logout()">Logout</button>
+</nav>
+
+<router-outlet></router-outlet>

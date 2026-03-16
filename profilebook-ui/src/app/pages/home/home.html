@@ -1,0 +1,25 @@
+<h2 class="mb-4">Latest Posts</h2>
+
+<div class="card mb-3 shadow" *ngFor="let post of posts">
+
+  <div class="card-body">
+
+    <h5 class="card-title">
+      {{ post.user?.fullName }}
+    </h5>
+
+    <p class="text-muted">
+      @{{ post.user?.username }}
+    </p>
+
+    <p class="card-text">
+      {{ post.content }}
+    </p>
+
+    <small class="text-muted">
+      {{ post.createdAt }}
+    </small>
+
+  </div>
+
+</div>
