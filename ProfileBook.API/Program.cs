@@ -2,15 +2,15 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using ProfileBook.API.Data;
-using System.Text;
+using ProfileBook.API.Helpers;
 using ProfileBook.API.Services;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(); 
-builder.Services.AddScoped<IPostService, PostService>();
+builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<ProfileBookDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -43,12 +43,20 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddScoped<JwtHelper>();
+builder.Services.AddScoped<IPostService, PostService>();
+
 var app = builder.Build();
 
-app.UseSwagger();
-app.UseSwaggerUI();
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
-app.UseStaticFiles(); 
+// app.UseHttpsRedirection();
+
+app.UseStaticFiles();
 app.UseCors("AllowAngularApp");
 app.UseAuthentication();
 app.UseAuthorization();

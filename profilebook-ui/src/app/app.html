@@ -1,16 +1,23 @@
-<h1>ProfileBook</h1>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand-block">
+      <p class="eyebrow">Community feed</p>
+      <a class="brand-mark" routerLink="/">ProfileBook</a>
+      <p class="brand-copy">Share updates, review submissions, and keep your community in sync.</p>
+    </div>
 
-<div class="alert alert-success text-center">
-Bootstrap is working!
+    <nav class="top-nav">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/create-post" routerLinkActive="is-active">Create Post</a>
+      <a routerLink="/my-posts" routerLinkActive="is-active">My Posts</a>
+      <a routerLink="/pending-posts" routerLinkActive="is-active">Pending</a>
+      <a routerLink="/login" routerLinkActive="is-active">Login</a>
+      <a routerLink="/register" routerLinkActive="is-active">Register</a>
+      <button class="ghost-button" *ngIf="authService.getToken()" (click)="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <router-outlet></router-outlet>
+  </main>
 </div>
-<nav style="margin-bottom:20px;">
-  <a routerLink="/">Home</a> |
-  <a routerLink="/login">Login</a> |
-  <a routerLink="/register">Register</a> |
-  <a routerLink="/create-post">Create Post</a> |
-  <a routerLink="/my-posts">My Posts</a> |
-  <a routerLink="/pending-posts">Pending Posts</a> |
-  <button (click)="logout()">Logout</button>
-</nav>
-
-<router-outlet></router-outlet>

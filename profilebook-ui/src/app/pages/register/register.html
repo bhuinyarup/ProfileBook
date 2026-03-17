@@ -1,16 +1,42 @@
-<h2>Register</h2>
-<input [(ngModel)]="fullName" placeholder="Full Name">
-<br><br>
-<input [(ngModel)]="username" placeholder="Username">
-<br><br>
-<input [(ngModel)]="email" placeholder="Email">
-<br><br>
-<input type="password" [(ngModel)]="password" placeholder="Password">
-<br><br>
-<select [(ngModel)]="role">
-  <option value="User">User</option>
-  <option value="Admin">Admin</option>
-</select>
-<br><br>
-<button (click)="register()">Register</button>
-<p>{{ message }}</p>
+<section class="page-grid two-column">
+  <div class="page-card padded">
+    <p class="eyebrow">New account</p>
+    <h2 class="section-title">Create your ProfileBook account</h2>
+    <p class="section-copy">Join the space, publish updates, and collaborate through a cleaner moderation flow.</p>
+  </div>
+
+  <div class="page-card padded">
+    <div class="stack">
+      <div class="field-group">
+        <label class="field-label" for="fullName">Full name</label>
+        <input id="fullName" class="text-input" [(ngModel)]="fullName" placeholder="Jane Doe">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="username">Username</label>
+        <input id="username" class="text-input" [(ngModel)]="username" placeholder="janedoe">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="registerEmail">Email</label>
+        <input id="registerEmail" class="text-input" [(ngModel)]="email" placeholder="name@example.com">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="registerPassword">Password</label>
+        <input id="registerPassword" type="password" class="text-input" [(ngModel)]="password" placeholder="Choose a password">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="role">Role</label>
+        <select id="role" class="select-input" [(ngModel)]="role">
+          <option value="User">User</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+
+      <button class="primary-button" (click)="register()">Register</button>
+      <p class="message-banner" *ngIf="message">{{ message }}</p>
+    </div>
+  </div>
+</section>

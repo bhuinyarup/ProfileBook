@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PostService } from '../../services/post';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-my-posts',
@@ -12,12 +12,9 @@ import { PostService } from '../../services/post';
 export class MyPostsComponent implements OnInit {
   posts: any[] = [];
 
-  constructor(private postService: PostService) {}
+  constructor(private route: ActivatedRoute) {}
 
   ngOnInit(): void {
-    this.postService.getMyPosts().subscribe({
-      next: (res) => this.posts = res,
-      error: (err) => console.error(err)
-    });
+    this.posts = this.route.snapshot.data['posts'] ?? [];
   }
 }

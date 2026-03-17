@@ -1,7 +1,24 @@
-<h2>Create Post</h2>
-<textarea [(ngModel)]="content" placeholder="Write your post"></textarea>
-<br><br>
-<input [(ngModel)]="imageUrl" placeholder="Image URL (optional)">
-<br><br>
-<button (click)="createPost()">Submit</button>
-<p>{{ message }}</p>
+<section class="page-grid two-column">
+  <div class="page-card padded">
+    <p class="eyebrow">New submission</p>
+    <h2 class="section-title">Create a post</h2>
+    <p class="section-copy">Draft your update here. New posts are submitted for approval before they appear on the public home feed.</p>
+  </div>
+
+  <div class="page-card padded">
+    <div class="stack">
+      <div class="field-group">
+        <label class="field-label" for="content">Post content</label>
+        <textarea id="content" class="text-area" [(ngModel)]="content" placeholder="What do you want to share today?"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="imageUrl">Image URL</label>
+        <input id="imageUrl" class="text-input" [(ngModel)]="imageUrl" placeholder="Optional image link">
+      </div>
+
+      <button class="primary-button" (click)="createPost()">Submit for approval</button>
+      <p class="message-banner" *ngIf="message">{{ message }}</p>
+    </div>
+  </div>
+</section>

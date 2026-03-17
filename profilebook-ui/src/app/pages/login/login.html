@@ -1,25 +1,24 @@
-<div class="card shadow p-4 mx-auto" style="max-width:400px">
+<section class="page-grid two-column">
+  <div class="page-card padded">
+    <p class="eyebrow">Welcome back</p>
+    <h2 class="section-title">Sign in to continue</h2>
+    <p class="section-copy">Access your account to create posts, check your submissions, and manage moderation tasks.</p>
+  </div>
 
-<h3 class="text-center mb-4">Login</h3>
+  <div class="page-card padded">
+    <div class="stack">
+      <div class="field-group">
+        <label class="field-label" for="loginEmail">Email</label>
+        <input id="loginEmail" class="text-input" [(ngModel)]="email" placeholder="Enter your email">
+      </div>
 
-<input class="form-control mb-3"
-[(ngModel)]="email"
-placeholder="Email">
+      <div class="field-group">
+        <label class="field-label" for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" class="text-input" [(ngModel)]="password" placeholder="Enter your password">
+      </div>
 
-<input
-type="password"
-class="form-control mb-3"
-[(ngModel)]="password"
-placeholder="Password">
-
-<button
-class="btn btn-primary w-100"
-(click)="login()">
-Login
-</button>
-
-<p class="text-center mt-3 text-danger">
-{{ message }}
-</p>
-
-</div>
+      <button class="primary-button" (click)="login()">Login</button>
+      <p class="message-banner" *ngIf="message">{{ message }}</p>
+    </div>
+  </div>
+</section>

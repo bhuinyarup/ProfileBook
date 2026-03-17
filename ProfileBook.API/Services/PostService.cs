@@ -40,7 +40,24 @@ namespace ProfileBook.API.Services
                     p.Content, 
                     p.ImageUrl, 
                     p.CreatedAt, 
-                    Username = p.User != null ? p.User.Username : "Unknown User" // Fixes Warning
+                    Username = p.User != null ? p.User.Username : "Unknown User",
+                    FullName = p.User != null ? p.User.FullName : "Unknown User"
+                })
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<object>> GetMyPostsAsync(int userId)
+        {
+            return await _context.Posts
+                .Where(p => p.UserId == userId)
+                .OrderByDescending(p => p.CreatedAt)
+                .Select(p => new
+                {
+                    p.PostId,
+                    p.Content,
+                    p.ImageUrl,
+                    p.Status,
+                    p.CreatedAt
                 })
                 .ToListAsync();
         }
@@ -56,7 +73,8 @@ namespace ProfileBook.API.Services
                     p.Content, 
                     p.ImageUrl, 
                     p.CreatedAt, 
-                    Username = p.User != null ? p.User.Username : "Admin Entry" // Fixes Warning
+                    Username = p.User != null ? p.User.Username : "Unknown User",
+                    FullName = p.User != null ? p.User.FullName : "Unknown User"
                 })
                 .ToListAsync();
         }

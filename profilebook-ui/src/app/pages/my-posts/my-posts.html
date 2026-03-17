@@ -1,7 +1,32 @@
-<h2>My Posts</h2>
+<section class="stack">
+  <div class="page-card padded">
+    <p class="eyebrow">Personal dashboard</p>
+    <h2 class="section-title">My posts</h2>
+    <p class="section-copy">Track everything you’ve submitted and keep an eye on each post’s approval status.</p>
+  </div>
 
-<div *ngFor="let post of posts" style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
-  <p>{{ post.content }}</p>
-  <p>Status: {{ post.status }}</p>
-  <small>{{ post.createdAt }}</small>
-</div>
+  <div class="post-list" *ngIf="posts.length; else noMyPosts">
+    <article class="post-card" *ngFor="let post of posts">
+      <div class="post-meta">
+        <span class="pill"
+          [ngClass]="{
+            'status-approved': post.status === 'Approved',
+            'status-pending': post.status === 'Pending',
+            'status-rejected': post.status === 'Rejected'
+          }">
+          {{ post.status }}
+        </span>
+        <p class="muted">{{ post.createdAt | date:'medium' }}</p>
+      </div>
+
+      <p class="post-content">{{ post.content }}</p>
+      <img class="post-image" *ngIf="post.imageUrl" [src]="post.imageUrl" alt="My post image">
+    </article>
+  </div>
+</section>
+
+<ng-template #noMyPosts>
+  <div class="empty-state">
+    You have not created any posts yet.
+  </div>
+</ng-template>

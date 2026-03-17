@@ -34,6 +34,16 @@ namespace ProfileBook.API.Controllers
             return Ok(await _postService.GetApprovedPostsAsync());
         }
 
+        [Authorize]
+        [HttpGet("mine")]
+        public async Task<IActionResult> GetMyPosts()
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdClaim)) return Unauthorized("Invalid token.");
+
+            return Ok(await _postService.GetMyPostsAsync(int.Parse(userIdClaim)));
+        }
+
         [Authorize(Roles = "Admin")]
         [HttpGet("pending")]
         public async Task<IActionResult> GetPendingPosts()

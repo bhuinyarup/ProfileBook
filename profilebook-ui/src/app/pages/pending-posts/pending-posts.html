@@ -1,8 +1,33 @@
-<h2>Pending Posts</h2>
+<section class="stack">
+  <div class="page-card padded">
+    <p class="eyebrow">Moderation queue</p>
+    <h2 class="section-title">Pending posts</h2>
+    <p class="section-copy">Review new submissions here and decide what gets published to the shared feed.</p>
+  </div>
 
-<div *ngFor="let post of posts" style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
-  <p><strong>{{ post.user?.fullName }}</strong></p>
-  <p>{{ post.content }}</p>
-  <button (click)="approve(post.postId)">Approve</button>
-  <button (click)="reject(post.postId)">Reject</button>
-</div>
+  <div class="post-list" *ngIf="posts.length; else noPendingPosts">
+    <article class="post-card" *ngFor="let post of posts">
+      <div class="post-meta">
+        <div>
+          <h3 class="post-author">{{ post.fullName }}</h3>
+          <p class="post-handle">@{{ post.username }}</p>
+        </div>
+        <span class="pill status-pending">Pending review</span>
+      </div>
+
+      <p class="post-content">{{ post.content }}</p>
+      <img class="post-image" *ngIf="post.imageUrl" [src]="post.imageUrl" alt="Pending post image">
+
+      <div class="action-row">
+        <button class="secondary-button" (click)="approve(post.postId)">Approve</button>
+        <button class="danger-button" (click)="reject(post.postId)">Reject</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<ng-template #noPendingPosts>
+  <div class="empty-state">
+    There are no posts waiting for review right now.
+  </div>
+</ng-template>

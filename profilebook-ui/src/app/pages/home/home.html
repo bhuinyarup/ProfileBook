@@ -1,25 +1,47 @@
-<h2 class="mb-4">Latest Posts</h2>
+<section class="page-grid two-column">
+  <div class="stack">
+    <div class="page-card padded">
+      <p class="eyebrow">Public feed</p>
+      <h2 class="section-title">Latest approved posts</h2>
+      <p class="section-copy">Browse the stories and updates that have already been reviewed and published.</p>
+    </div>
 
-<div class="card mb-3 shadow" *ngFor="let post of posts">
+    <div class="post-list" *ngIf="posts.length; else noPosts">
+      <article class="post-card" *ngFor="let post of posts">
+        <div class="post-meta">
+          <div>
+            <h3 class="post-author">{{ post.fullName }}</h3>
+            <p class="post-handle">@{{ post.username }}</p>
+          </div>
+          <span class="pill status-approved">Approved</span>
+        </div>
 
-  <div class="card-body">
-
-    <h5 class="card-title">
-      {{ post.user?.fullName }}
-    </h5>
-
-    <p class="text-muted">
-      @{{ post.user?.username }}
-    </p>
-
-    <p class="card-text">
-      {{ post.content }}
-    </p>
-
-    <small class="text-muted">
-      {{ post.createdAt }}
-    </small>
-
+        <p class="post-content">{{ post.content }}</p>
+        <img class="post-image" *ngIf="post.imageUrl" [src]="post.imageUrl" alt="Post image">
+        <p class="muted">{{ post.createdAt | date:'medium' }}</p>
+      </article>
+    </div>
   </div>
 
-</div>
+  <aside class="stack">
+    <div class="page-card padded">
+      <p class="eyebrow">How it works</p>
+      <h3 class="section-title">A calmer way to share updates</h3>
+      <p class="section-copy">Create posts, review your submissions, and let admins approve community-facing content before it hits the main feed.</p>
+    </div>
+
+    <div class="page-card padded">
+      <p class="eyebrow">Quick links</p>
+      <div class="action-row">
+        <a class="primary-button" routerLink="/create-post">Write a post</a>
+        <a class="secondary-button" routerLink="/my-posts">View mine</a>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<ng-template #noPosts>
+  <div class="empty-state">
+    No approved posts yet. Once an admin approves submissions, they will appear here.
+  </div>
+</ng-template>
