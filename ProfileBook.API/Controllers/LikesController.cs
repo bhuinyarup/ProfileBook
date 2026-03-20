@@ -39,7 +39,8 @@ namespace ProfileBook.API.Controllers
             {
                 _context.Likes.Remove(existingLike);
                 await _context.SaveChangesAsync();
-                return Ok(new { message = "Post unliked." });
+                var likeCount = await _context.Likes.CountAsync(l => l.PostId == postId);
+                return Ok(new { message = "Post unliked.", isLiked = false, likeCount });
             }
 
             var like = new Like
@@ -51,7 +52,8 @@ namespace ProfileBook.API.Controllers
             _context.Likes.Add(like);
             await _context.SaveChangesAsync();
 
-            return Ok(new { message = "Post liked." });
+            var updatedLikeCount = await _context.Likes.CountAsync(l => l.PostId == postId);
+            return Ok(new { message = "Post liked.", isLiked = true, likeCount = updatedLikeCount });
         }
 
         [HttpGet("post/{postId}/count")]

@@ -1,41 +1,115 @@
 <section class="page-grid two-column">
   <div class="stack">
-    <div class="page-card padded">
-      <p class="eyebrow">Public feed</p>
-      <h2 class="section-title">Latest approved posts</h2>
-      <p class="section-copy">Browse the stories and updates that have already been reviewed and published.</p>
+    <div class="page-card padded hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Professional feed</p>
+        <h2 class="section-title">Community updates with real engagement</h2>
+        <p class="section-copy">See what has been approved, respond with thoughtful comments, and keep momentum visible across the whole community.</p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="metric-card">
+          <span class="metric-value">{{ posts.length }}</span>
+          <span class="metric-label">Published posts</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">{{ totalLikes }}</span>
+          <span class="metric-label">Appreciations</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">{{ totalComments }}</span>
+          <span class="metric-label">Comments</span>
+        </div>
+      </div>
     </div>
 
     <div class="post-list" *ngIf="posts.length; else noPosts">
       <article class="post-card" *ngFor="let post of posts">
-        <div class="post-meta">
-          <div>
-            <h3 class="post-author">{{ post.fullName }}</h3>
-            <p class="post-handle">@{{ post.username }}</p>
+        <div class="post-header">
+          <div class="author-badge">{{ post.fullName.charAt(0) }}</div>
+          <div class="post-meta">
+            <div>
+              <h3 class="post-author">{{ post.fullName }}</h3>
+              <p class="post-handle">@{{ post.username }}</p>
+            </div>
+            <span class="pill status-approved">Approved</span>
           </div>
-          <span class="pill status-approved">Approved</span>
         </div>
 
         <p class="post-content">{{ post.content }}</p>
         <img class="post-image" *ngIf="post.imageUrl" [src]="post.imageUrl" alt="Post image">
-        <p class="muted">{{ post.createdAt | date:'medium' }}</p>
+
+        <div class="post-footer">
+          <p class="muted">{{ post.createdAt | date:'medium' }}</p>
+          <div class="engagement-summary">
+            <span>{{ post.likeCount }} likes</span>
+            <span>{{ post.commentCount }} comments</span>
+          </div>
+        </div>
+
+        <div class="engagement-bar">
+          <button
+            class="engagement-button"
+            [class.is-active]="post.isLikedByCurrentUser"
+            [disabled]="!authService.getToken() || likingPostIds.has(post.postId)"
+            (click)="toggleLike(post)">
+            {{ post.isLikedByCurrentUser ? 'Liked' : 'Like' }}
+          </button>
+          <a class="engagement-link" routerLink="/login" *ngIf="!authService.getToken()">Sign in to engage</a>
+        </div>
+
+        <div class="comments-panel">
+          <div class="comments-list" *ngIf="post.comments.length; else noComments">
+            <div class="comment-row" *ngFor="let comment of post.comments; trackBy: trackComment">
+              <div class="comment-header">
+                <strong>{{ comment.fullName }}</strong>
+                <span>@{{ comment.username }}</span>
+                <time>{{ comment.createdAt | date:'short' }}</time>
+              </div>
+              <p>{{ comment.text }}</p>
+            </div>
+          </div>
+
+          <ng-template #noComments>
+            <p class="comment-empty">No comments yet. Start the conversation when you are signed in.</p>
+          </ng-template>
+
+          <div class="comment-form" *ngIf="authService.getToken(); else signInPrompt">
+            <textarea
+              class="text-area comment-input"
+              [(ngModel)]="commentDrafts[post.postId]"
+              [disabled]="submittingCommentIds.has(post.postId)"
+              placeholder="Add a thoughtful comment"></textarea>
+            <button
+              class="primary-button"
+              [disabled]="!canSubmitComment(post.postId)"
+              (click)="addComment(post)">
+              Post comment
+            </button>
+          </div>
+        </div>
       </article>
     </div>
   </div>
 
   <aside class="stack">
     <div class="page-card padded">
-      <p class="eyebrow">How it works</p>
-      <h3 class="section-title">A calmer way to share updates</h3>
-      <p class="section-copy">Create posts, review your submissions, and let admins approve community-facing content before it hits the main feed.</p>
+      <p class="eyebrow">Feed standards</p>
+      <h3 class="section-title">A cleaner, more trusted publishing flow</h3>
+      <p class="section-copy">Every post is reviewed before it reaches the public feed, which keeps the experience polished while still giving members room to react and discuss.</p>
     </div>
 
     <div class="page-card padded">
-      <p class="eyebrow">Quick links</p>
+      <p class="eyebrow">Quick actions</p>
       <div class="action-row">
         <a class="primary-button" routerLink="/create-post">Write a post</a>
         <a class="secondary-button" routerLink="/my-posts">View mine</a>
       </div>
+    </div>
+
+    <div class="page-card padded">
+      <p class="eyebrow">Participation</p>
+      <p class="section-copy">Use likes for quick recognition and comments for context, follow-up, or support. A lighter touch keeps the feed readable and more professional.</p>
     </div>
   </aside>
 </section>
@@ -45,3 +119,9 @@
     No approved posts yet. Once an admin approves submissions, they will appear here.
   </div>
 </ng-template>
+
+<ng-template #signInPrompt>
+  <a class="engagement-link" routerLink="/login">Sign in to join the conversation.</a>
+</ng-template>
+
+<p class="message-banner" *ngIf="feedbackMessage">{{ feedbackMessage }}</p>

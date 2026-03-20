@@ -31,7 +31,10 @@ namespace ProfileBook.API.Controllers
         [HttpGet("approved")]
         public async Task<IActionResult> GetApprovedPosts()
         {
-            return Ok(await _postService.GetApprovedPostsAsync());
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            int? currentUserId = int.TryParse(userIdClaim, out var parsedUserId) ? parsedUserId : null;
+
+            return Ok(await _postService.GetApprovedPostsAsync(currentUserId));
         }
 
         [Authorize]

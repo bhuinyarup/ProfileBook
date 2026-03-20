@@ -29,19 +29,35 @@ namespace ProfileBook.API.Services
             return post;
         }
 
-        public async Task<IEnumerable<object>> GetApprovedPostsAsync()
+        public async Task<IEnumerable<object>> GetApprovedPostsAsync(int? currentUserId = null)
         {
             return await _context.Posts
                 .Include(p => p.User)
                 .Where(p => p.Status == "Approved")
                 .OrderByDescending(p => p.CreatedAt)
-                .Select(p => new { 
-                    p.PostId, 
-                    p.Content, 
-                    p.ImageUrl, 
-                    p.CreatedAt, 
+                .Select(p => new {
+                    p.PostId,
+                    p.Content,
+                    p.ImageUrl,
+                    p.CreatedAt,
                     Username = p.User != null ? p.User.Username : "Unknown User",
-                    FullName = p.User != null ? p.User.FullName : "Unknown User"
+                    FullName = p.User != null ? p.User.FullName : "Unknown User",
+                    LikeCount = _context.Likes.Count(l => l.PostId == p.PostId),
+                    CommentCount = _context.Comments.Count(c => c.PostId == p.PostId),
+                    IsLikedByCurrentUser = currentUserId.HasValue
+                        && _context.Likes.Any(l => l.PostId == p.PostId && l.UserId == currentUserId.Value),
+                    Comments = _context.Comments
+                        .Where(c => c.PostId == p.PostId)
+                        .OrderByDescending(c => c.CreatedAt)
+                        .Select(c => new
+                        {
+                            c.CommentId,
+                            c.Text,
+                            c.CreatedAt,
+                            Username = c.User != null ? c.User.Username : "Unknown User",
+                            FullName = c.User != null ? c.User.FullName : "Unknown User"
+                        })
+                        .ToList()
                 })
                 .ToListAsync();
         }
