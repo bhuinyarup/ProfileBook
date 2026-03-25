@@ -23,6 +23,23 @@ namespace ProfileBook.API.Data
 {
     base.OnModelCreating(modelBuilder);
 
+    modelBuilder.Entity<User>()
+        .HasIndex(u => u.Email)
+        .IsUnique();
+
+    modelBuilder.Entity<User>()
+        .HasIndex(u => u.Username)
+        .IsUnique();
+
+    modelBuilder.Entity<Post>()
+        .HasIndex(p => p.Status);
+
+    modelBuilder.Entity<Post>()
+        .HasIndex(p => p.UserId);
+
+    modelBuilder.Entity<Comment>()
+        .HasIndex(c => c.PostId);
+
     modelBuilder.Entity<Like>()
         .HasIndex(l => new { l.PostId, l.UserId })
         .IsUnique();

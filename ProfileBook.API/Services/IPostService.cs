@@ -9,6 +9,8 @@ namespace ProfileBook.API.Services
         Task<IEnumerable<object>> GetApprovedPostsAsync(int? currentUserId = null);
         Task<IEnumerable<object>> GetMyPostsAsync(int userId);
         Task<IEnumerable<object>> GetPendingPostsAsync();
+        Task<object?> UpdateOwnPostAsync(int postId, int userId, UpdatePostDto dto);
+        Task<bool> DeleteOwnPostAsync(int postId, int userId);
         Task<bool> UpdateStatusAsync(int id, string status);
     }
 }

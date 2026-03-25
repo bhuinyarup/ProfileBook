@@ -6,19 +6,40 @@
   </div>
 
   <div class="page-card padded">
-    <div class="stack">
+    <form #loginForm="ngForm" class="stack" novalidate (ngSubmit)="login(loginForm)">
       <div class="field-group">
         <label class="field-label" for="loginEmail">Email</label>
-        <input id="loginEmail" class="text-input" [(ngModel)]="email" placeholder="Enter your email">
+        <input
+          id="loginEmail"
+          class="text-input"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          #emailModel="ngModel"
+          required
+          email
+          placeholder="Enter your email">
+        <p class="field-hint error-text" *ngIf="emailModel.invalid && emailModel.touched">Enter a valid email address.</p>
       </div>
 
       <div class="field-group">
         <label class="field-label" for="loginPassword">Password</label>
-        <input id="loginPassword" type="password" class="text-input" [(ngModel)]="password" placeholder="Enter your password">
+        <input
+          id="loginPassword"
+          type="password"
+          class="text-input"
+          name="password"
+          [(ngModel)]="password"
+          #passwordModel="ngModel"
+          required
+          minlength="8"
+          placeholder="Enter your password">
+        <p class="field-hint error-text" *ngIf="passwordModel.invalid && passwordModel.touched">Password must be at least 8 characters.</p>
       </div>
 
-      <button class="primary-button" (click)="login()">Login</button>
+      <button class="primary-button" type="submit" [disabled]="isSubmitting || loginForm.invalid">Login</button>
+      <p class="field-hint">Need an account? <a routerLink="/register">Create one here</a>.</p>
       <p class="message-banner" *ngIf="message">{{ message }}</p>
-    </div>
+    </form>
   </div>
 </section>

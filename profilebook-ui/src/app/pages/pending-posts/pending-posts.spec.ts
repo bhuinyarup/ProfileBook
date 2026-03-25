@@ -1,22 +1,27 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+import { PendingPostsComponent } from './pending-posts';
+import { PostService } from '../../services/post';
 
-import { PendingPosts } from './pending-posts';
-
-describe('PendingPosts', () => {
-  let component: PendingPosts;
-  let fixture: ComponentFixture<PendingPosts>;
-
+describe('PendingPostsComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PendingPosts],
+      imports: [PendingPostsComponent],
+      providers: [
+        {
+          provide: PostService,
+          useValue: {
+            getPendingPosts: () => of([]),
+            updateStatus: () => of({ message: 'Updated' })
+          }
+        }
+      ]
     }).compileComponents();
-
-    fixture = TestBed.createComponent(PendingPosts);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(PendingPostsComponent);
+    fixture.detectChanges();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

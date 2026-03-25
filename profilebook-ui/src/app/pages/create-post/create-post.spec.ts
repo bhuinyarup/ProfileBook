@@ -1,22 +1,25 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+import { CreatePostComponent } from './create-post';
+import { PostService } from '../../services/post';
 
-import { CreatePost } from './create-post';
-
-describe('CreatePost', () => {
-  let component: CreatePost;
-  let fixture: ComponentFixture<CreatePost>;
-
+describe('CreatePostComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CreatePost],
+      imports: [CreatePostComponent],
+      providers: [
+        {
+          provide: PostService,
+          useValue: {
+            createPost: () => of({ message: 'Submitted' })
+          }
+        }
+      ]
     }).compileComponents();
-
-    fixture = TestBed.createComponent(CreatePost);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(CreatePostComponent);
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

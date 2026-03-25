@@ -6,19 +6,38 @@
   </div>
 
   <div class="page-card padded">
-    <div class="stack">
+    <form #createPostForm="ngForm" class="stack" novalidate (ngSubmit)="createPost(createPostForm)">
       <div class="field-group">
         <label class="field-label" for="content">Post content</label>
-        <textarea id="content" class="text-area" [(ngModel)]="content" placeholder="What do you want to share today?"></textarea>
+        <textarea
+          id="content"
+          class="text-area"
+          name="content"
+          [(ngModel)]="content"
+          #contentModel="ngModel"
+          required
+          minlength="10"
+          maxlength="1000"
+          placeholder="What do you want to share today?"></textarea>
+        <p class="field-hint">{{ content.length }}/1000 characters</p>
+        <p class="field-hint error-text" *ngIf="contentModel.invalid && contentModel.touched">Post content must be between 10 and 1000 characters.</p>
       </div>
 
       <div class="field-group">
         <label class="field-label" for="imageUrl">Image URL</label>
-        <input id="imageUrl" class="text-input" [(ngModel)]="imageUrl" placeholder="Optional image link">
+        <input
+          id="imageUrl"
+          class="text-input"
+          type="url"
+          name="imageUrl"
+          [(ngModel)]="imageUrl"
+          #imageUrlModel="ngModel"
+          placeholder="Optional image link">
+        <p class="field-hint error-text" *ngIf="imageUrlModel.invalid && imageUrlModel.touched">Provide a valid image URL or leave this empty.</p>
       </div>
 
-      <button class="primary-button" (click)="createPost()">Submit for approval</button>
+      <button class="primary-button" type="submit" [disabled]="isSubmitting || createPostForm.invalid">Submit for approval</button>
       <p class="message-banner" *ngIf="message">{{ message }}</p>
-    </div>
+    </form>
   </div>
 </section>

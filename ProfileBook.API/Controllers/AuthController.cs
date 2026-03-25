@@ -23,13 +23,17 @@ namespace ProfileBook.API.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register(RegisterDto dto)
         {
-            var emailExists = await _context.Users.AnyAsync(u => u.Email == dto.Email);
+            var normalizedEmail = dto.Email.Trim().ToLowerInvariant();
+            var normalizedUsername = dto.Username.Trim();
+            var normalizedFullName = dto.FullName.Trim();
+
+            var emailExists = await _context.Users.AnyAsync(u => u.Email.ToLower() == normalizedEmail);
             if (emailExists)
             {
                 return BadRequest("Email already exists.");
             }
 
-            var usernameExists = await _context.Users.AnyAsync(u => u.Username == dto.Username);
+            var usernameExists = await _context.Users.AnyAsync(u => u.Username.ToLower() == normalizedUsername.ToLower());
             if (usernameExists)
             {
                 return BadRequest("Username already exists.");
@@ -37,11 +41,11 @@ namespace ProfileBook.API.Controllers
 
             var user = new User
             {
-                FullName = dto.FullName,
-                Username = dto.Username,
-                Email = dto.Email,
+                FullName = normalizedFullName,
+                Username = normalizedUsername,
+                Email = normalizedEmail,
                 PasswordHash = PasswordHelper.HashPassword(dto.Password),
-                Role = string.IsNullOrWhiteSpace(dto.Role) ? "User" : dto.Role
+                Role = "User"
             };
 
             _context.Users.Add(user);
@@ -53,7 +57,8 @@ namespace ProfileBook.API.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
+            var normalizedEmail = dto.Email.Trim().ToLowerInvariant();
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == normalizedEmail);
 
             if (user == null)
             {
@@ -74,7 +79,8 @@ namespace ProfileBook.API.Controllers
                 Token = token,
                 Email = user.Email,
                 Role = user.Role,
-                Username = user.Username
+                Username = user.Username,
+                FullName = user.FullName
             };
 
             return Ok(response);

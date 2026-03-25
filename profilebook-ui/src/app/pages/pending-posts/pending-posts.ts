@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PostService } from '../../services/post';
+import { PendingPost, PostService } from '../../services/post';
 
 @Component({
   selector: 'app-pending-posts',
@@ -10,7 +10,9 @@ import { PostService } from '../../services/post';
   styleUrl: './pending-posts.css'
 })
 export class PendingPostsComponent implements OnInit {
-  posts: any[] = [];
+  posts: PendingPost[] = [];
+  message = '';
+  busyPostIds = new Set<number>();
 
   constructor(private postService: PostService) {}
 
@@ -21,19 +23,39 @@ export class PendingPostsComponent implements OnInit {
   loadPendingPosts() {
     this.postService.getPendingPosts().subscribe({
       next: (res) => this.posts = res,
-      error: (err) => console.error(err)
+      error: (err) => {
+        this.message = err.error || 'Unable to load pending posts.';
+      }
     });
   }
 
   approve(id: number) {
-    this.postService.updateStatus(id, 'Approved').subscribe(() => {
-      this.loadPendingPosts();
+    this.busyPostIds.add(id);
+    this.postService.updateStatus(id, 'Approved').subscribe({
+      next: () => {
+        this.message = 'Post approved successfully.';
+        this.busyPostIds.delete(id);
+        this.loadPendingPosts();
+      },
+      error: () => {
+        this.message = 'Unable to approve the post.';
+        this.busyPostIds.delete(id);
+      }
     });
   }
 
   reject(id: number) {
-    this.postService.updateStatus(id, 'Rejected').subscribe(() => {
-      this.loadPendingPosts();
+    this.busyPostIds.add(id);
+    this.postService.updateStatus(id, 'Rejected').subscribe({
+      next: () => {
+        this.message = 'Post rejected successfully.';
+        this.busyPostIds.delete(id);
+        this.loadPendingPosts();
+      },
+      error: () => {
+        this.message = 'Unable to reject the post.';
+        this.busyPostIds.delete(id);
+      }
     });
   }
 }

@@ -25,6 +25,25 @@ export interface FeedPost {
   comments: PostComment[];
 }
 
+export interface MyPost {
+  postId: number;
+  content: string;
+  imageUrl?: string | null;
+  status: 'Approved' | 'Pending' | 'Rejected';
+  createdAt: string;
+  canEdit: boolean;
+  canDelete: boolean;
+}
+
+export interface PendingPost {
+  postId: number;
+  content: string;
+  imageUrl?: string | null;
+  createdAt: string;
+  username: string;
+  fullName: string;
+}
+
 interface ToggleLikeResponse {
   message: string;
   isLiked: boolean;
@@ -42,6 +61,16 @@ interface CreateCommentResponse {
   comment: PostComment;
 }
 
+interface CreatePostPayload {
+  content: string;
+  imageUrl?: string | null;
+}
+
+interface UpdatePostResponse {
+  message: string;
+  post: MyPost;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -52,20 +81,28 @@ export class PostService {
     return this.http.get<FeedPost[]>(`${API_BASE_URL}/Posts/approved`);
   }
 
-  createPost(data: any): Observable<any> {
-    return this.http.post(`${API_BASE_URL}/Posts`, data);
+  createPost(data: CreatePostPayload): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${API_BASE_URL}/Posts`, data);
   }
 
-  getMyPosts(): Observable<any> {
-    return this.http.get(`${API_BASE_URL}/Posts/mine`);
+  getMyPosts(): Observable<MyPost[]> {
+    return this.http.get<MyPost[]>(`${API_BASE_URL}/Posts/mine`);
   }
 
-  getPendingPosts(): Observable<any> {
-    return this.http.get(`${API_BASE_URL}/Posts/pending`);
+  getPendingPosts(): Observable<PendingPost[]> {
+    return this.http.get<PendingPost[]>(`${API_BASE_URL}/Posts/pending`);
   }
 
-  updateStatus(id: number, status: string): Observable<any> {
-    return this.http.put(`${API_BASE_URL}/Posts/${id}/status`, { status });
+  updateStatus(id: number, status: string): Observable<{ message: string }> {
+    return this.http.put<{ message: string }>(`${API_BASE_URL}/Posts/${id}/status`, { status });
+  }
+
+  updatePost(id: number, payload: CreatePostPayload): Observable<UpdatePostResponse> {
+    return this.http.put<UpdatePostResponse>(`${API_BASE_URL}/Posts/${id}`, payload);
+  }
+
+  deletePost(id: number): Observable<{ message: string }> {
+    return this.http.delete<{ message: string }>(`${API_BASE_URL}/Posts/${id}`);
   }
 
   toggleLike(postId: number): Observable<ToggleLikeResponse> {

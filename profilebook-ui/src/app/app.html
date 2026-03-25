@@ -8,12 +8,13 @@
 
     <nav class="top-nav">
       <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-      <a routerLink="/create-post" routerLinkActive="is-active">Create Post</a>
-      <a routerLink="/my-posts" routerLinkActive="is-active">My Posts</a>
-      <a routerLink="/pending-posts" routerLinkActive="is-active">Pending</a>
-      <a routerLink="/login" routerLinkActive="is-active">Login</a>
-      <a routerLink="/register" routerLinkActive="is-active">Register</a>
-      <button class="ghost-button" *ngIf="authService.getToken()" (click)="logout()">Logout</button>
+      <a routerLink="/create-post" routerLinkActive="is-active" *ngIf="authService.isAuthenticated()">Create Post</a>
+      <a routerLink="/my-posts" routerLinkActive="is-active" *ngIf="authService.isAuthenticated()">My Posts</a>
+      <a routerLink="/pending-posts" routerLinkActive="is-active" *ngIf="authService.isAdmin()">Pending</a>
+      <a routerLink="/login" routerLinkActive="is-active" *ngIf="!authService.isAuthenticated()">Login</a>
+      <a routerLink="/register" routerLinkActive="is-active" *ngIf="!authService.isAuthenticated()">Register</a>
+      <span class="session-pill" *ngIf="authService.isAuthenticated()">{{ authService.getDisplayName() }}</span>
+      <button class="ghost-button" *ngIf="authService.isAuthenticated()" (click)="logout()">Logout</button>
     </nav>
   </header>
 

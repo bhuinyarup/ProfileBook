@@ -1,22 +1,33 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { ActivatedRoute } from '@angular/router';
+import { MyPostsComponent } from './my-posts';
+import { PostService } from '../../services/post';
 
-import { MyPosts } from './my-posts';
-
-describe('MyPosts', () => {
-  let component: MyPosts;
-  let fixture: ComponentFixture<MyPosts>;
-
+describe('MyPostsComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MyPosts],
+      imports: [MyPostsComponent],
+      providers: [
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              data: {
+                posts: []
+              }
+            }
+          }
+        },
+        {
+          provide: PostService,
+          useValue: {}
+        }
+      ]
     }).compileComponents();
-
-    fixture = TestBed.createComponent(MyPosts);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(MyPostsComponent);
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

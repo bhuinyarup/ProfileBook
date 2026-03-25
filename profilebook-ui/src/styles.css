@@ -247,6 +247,17 @@ a {
   color: var(--success);
 }
 
+.field-hint {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.error-text {
+  color: #8e3737;
+}
+
 @media (max-width: 900px) {
   .page-grid.two-column {
     grid-template-columns: 1fr;

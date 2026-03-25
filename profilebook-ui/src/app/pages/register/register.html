@@ -6,37 +6,87 @@
   </div>
 
   <div class="page-card padded">
-    <div class="stack">
+    <form #registerForm="ngForm" class="stack" novalidate (ngSubmit)="register(registerForm)">
       <div class="field-group">
         <label class="field-label" for="fullName">Full name</label>
-        <input id="fullName" class="text-input" [(ngModel)]="fullName" placeholder="Jane Doe">
+        <input
+          id="fullName"
+          class="text-input"
+          name="fullName"
+          [(ngModel)]="fullName"
+          #fullNameModel="ngModel"
+          required
+          minlength="3"
+          maxlength="100"
+          placeholder="Jane Doe">
+        <p class="field-hint error-text" *ngIf="fullNameModel.invalid && fullNameModel.touched">Full name should be between 3 and 100 characters.</p>
       </div>
 
       <div class="field-group">
         <label class="field-label" for="username">Username</label>
-        <input id="username" class="text-input" [(ngModel)]="username" placeholder="janedoe">
+        <input
+          id="username"
+          class="text-input"
+          name="username"
+          [(ngModel)]="username"
+          #usernameModel="ngModel"
+          required
+          minlength="3"
+          maxlength="50"
+          pattern="^[a-zA-Z0-9._-]+$"
+          placeholder="janedoe">
+        <p class="field-hint error-text" *ngIf="usernameModel.invalid && usernameModel.touched">Use 3 to 50 characters with letters, numbers, dots, underscores, or hyphens.</p>
       </div>
 
       <div class="field-group">
         <label class="field-label" for="registerEmail">Email</label>
-        <input id="registerEmail" class="text-input" [(ngModel)]="email" placeholder="name@example.com">
+        <input
+          id="registerEmail"
+          class="text-input"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          #emailModel="ngModel"
+          required
+          email
+          placeholder="name@example.com">
+        <p class="field-hint error-text" *ngIf="emailModel.invalid && emailModel.touched">Enter a valid email address.</p>
       </div>
 
       <div class="field-group">
         <label class="field-label" for="registerPassword">Password</label>
-        <input id="registerPassword" type="password" class="text-input" [(ngModel)]="password" placeholder="Choose a password">
+        <input
+          id="registerPassword"
+          type="password"
+          class="text-input"
+          name="password"
+          [(ngModel)]="password"
+          #passwordModel="ngModel"
+          required
+          minlength="8"
+          maxlength="64"
+          placeholder="Choose a password">
+        <p class="field-hint error-text" *ngIf="passwordModel.invalid && passwordModel.touched">Password must be 8 to 64 characters.</p>
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="role">Role</label>
-        <select id="role" class="select-input" [(ngModel)]="role">
-          <option value="User">User</option>
-          <option value="Admin">Admin</option>
-        </select>
+        <label class="field-label" for="confirmPassword">Confirm password</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          class="text-input"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          #confirmPasswordModel="ngModel"
+          required
+          placeholder="Repeat your password">
+        <p class="field-hint error-text" *ngIf="confirmPasswordModel.touched && !passwordsMatch">Passwords must match.</p>
       </div>
 
-      <button class="primary-button" (click)="register()">Register</button>
+      <p class="field-hint">Accounts created here are registered as standard users. Admins are managed separately.</p>
+      <button class="primary-button" type="submit" [disabled]="isSubmitting || registerForm.invalid || !passwordsMatch">Register</button>
+      <p class="field-hint">Already registered? <a routerLink="/login">Sign in instead</a>.</p>
       <p class="message-banner" *ngIf="message">{{ message }}</p>
-    </div>
+    </form>
   </div>
 </section>

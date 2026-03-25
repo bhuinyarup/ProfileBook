@@ -47,6 +47,32 @@ namespace ProfileBook.API.Controllers
             return Ok(await _postService.GetMyPostsAsync(int.Parse(userIdClaim)));
         }
 
+        [Authorize]
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateOwnPost(int id, UpdatePostDto dto)
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdClaim)) return Unauthorized("Invalid token.");
+
+            var updatedPost = await _postService.UpdateOwnPostAsync(id, int.Parse(userIdClaim), dto);
+            if (updatedPost == null) return NotFound("Post not found or cannot be edited after approval.");
+
+            return Ok(new { message = "Post updated and resubmitted for approval.", post = updatedPost });
+        }
+
+        [Authorize]
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteOwnPost(int id)
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdClaim)) return Unauthorized("Invalid token.");
+
+            var deleted = await _postService.DeleteOwnPostAsync(id, int.Parse(userIdClaim));
+            if (!deleted) return NotFound("Post not found or cannot be deleted after approval.");
+
+            return Ok(new { message = "Post deleted successfully." });
+        }
+
         [Authorize(Roles = "Admin")]
         [HttpGet("pending")]
         public async Task<IActionResult> GetPendingPosts()

@@ -3,6 +3,7 @@
     <p class="eyebrow">Personal dashboard</p>
     <h2 class="section-title">My posts</h2>
     <p class="section-copy">Track everything you’ve submitted and keep an eye on each post’s approval status.</p>
+    <p class="message-banner" *ngIf="message">{{ message }}</p>
   </div>
 
   <div class="post-list" *ngIf="posts.length; else noMyPosts">
@@ -19,8 +20,31 @@
         <p class="muted">{{ post.createdAt | date:'medium' }}</p>
       </div>
 
-      <p class="post-content">{{ post.content }}</p>
-      <img class="post-image" *ngIf="post.imageUrl" [src]="post.imageUrl" alt="My post image">
+      <ng-container *ngIf="editingPostId !== post.postId; else editForm">
+        <p class="post-content">{{ post.content }}</p>
+        <img class="post-image" *ngIf="post.imageUrl" [src]="post.imageUrl" alt="My post image">
+        <div class="action-row" *ngIf="post.canEdit || post.canDelete">
+          <button class="secondary-button" *ngIf="post.canEdit" (click)="startEdit(post)">Edit & resubmit</button>
+          <button class="danger-button" *ngIf="post.canDelete" (click)="deletePost(post)" [disabled]="busyPostIds.has(post.postId)">Delete</button>
+        </div>
+      </ng-container>
+
+      <ng-template #editForm>
+        <div class="stack">
+          <div class="field-group">
+            <label class="field-label" for="editContent-{{ post.postId }}">Post content</label>
+            <textarea id="editContent-{{ post.postId }}" class="text-area compact-textarea" [(ngModel)]="editContent"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="editImage-{{ post.postId }}">Image URL</label>
+            <input id="editImage-{{ post.postId }}" class="text-input" type="url" [(ngModel)]="editImageUrl">
+          </div>
+          <div class="action-row">
+            <button class="primary-button" (click)="saveEdit(post)" [disabled]="busyPostIds.has(post.postId) || editContent.trim().length < 10">Save changes</button>
+            <button class="secondary-button" type="button" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </div>
+      </ng-template>
     </article>
   </div>
 </section>

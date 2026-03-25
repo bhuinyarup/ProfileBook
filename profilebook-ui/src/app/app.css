@@ -49,6 +49,7 @@
 }
 
 .top-nav a,
+.session-pill,
 .ghost-button {
   border: 1px solid var(--border-strong);
   background: var(--panel);
@@ -58,6 +59,11 @@
   text-decoration: none;
   font-weight: 600;
   transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.session-pill {
+  background: rgba(47, 122, 85, 0.12);
+  color: var(--success);
 }
 
 .top-nav .is-active {

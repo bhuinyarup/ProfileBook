@@ -176,6 +176,8 @@ namespace ProfileBook.API.Migrations
 
                     b.HasKey("PostId");
 
+                    b.HasIndex("Status");
+
                     b.HasIndex("UserId");
 
                     b.ToTable("Posts");
@@ -253,6 +255,12 @@ namespace ProfileBook.API.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("UserId");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("Username")
+                        .IsUnique();
 
                     b.ToTable("Users");
                 });

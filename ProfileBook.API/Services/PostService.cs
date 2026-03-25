@@ -73,7 +73,9 @@ namespace ProfileBook.API.Services
                     p.Content,
                     p.ImageUrl,
                     p.Status,
-                    p.CreatedAt
+                    p.CreatedAt,
+                    CanEdit = p.Status != "Approved",
+                    CanDelete = p.Status != "Approved"
                 })
                 .ToListAsync();
         }
@@ -93,6 +95,45 @@ namespace ProfileBook.API.Services
                     FullName = p.User != null ? p.User.FullName : "Unknown User"
                 })
                 .ToListAsync();
+        }
+
+        public async Task<object?> UpdateOwnPostAsync(int postId, int userId, UpdatePostDto dto)
+        {
+            var post = await _context.Posts.FirstOrDefaultAsync(p => p.PostId == postId && p.UserId == userId);
+            if (post == null || post.Status == "Approved")
+            {
+                return null;
+            }
+
+            post.Content = dto.Content.Trim();
+            post.ImageUrl = string.IsNullOrWhiteSpace(dto.ImageUrl) ? null : dto.ImageUrl.Trim();
+            post.Status = "Pending";
+
+            await _context.SaveChangesAsync();
+
+            return new
+            {
+                post.PostId,
+                post.Content,
+                post.ImageUrl,
+                post.Status,
+                post.CreatedAt,
+                CanEdit = true,
+                CanDelete = true
+            };
+        }
+
+        public async Task<bool> DeleteOwnPostAsync(int postId, int userId)
+        {
+            var post = await _context.Posts.FirstOrDefaultAsync(p => p.PostId == postId && p.UserId == userId);
+            if (post == null || post.Status == "Approved")
+            {
+                return false;
+            }
+
+            _context.Posts.Remove(post);
+            await _context.SaveChangesAsync();
+            return true;
         }
 
         public async Task<bool> UpdateStatusAsync(int id, string status)

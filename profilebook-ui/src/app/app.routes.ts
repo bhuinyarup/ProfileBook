@@ -5,7 +5,7 @@ import { HomeComponent } from './pages/home/home';
 import { CreatePostComponent } from './pages/create-post/create-post';
 import { MyPostsComponent } from './pages/my-posts/my-posts';
 import { PendingPostsComponent } from './pages/pending-posts/pending-posts';
-import { authGuard } from './guards/auth-guard';
+import { adminGuard, authGuard } from './guards/auth-guard';
 import { homePostsResolver } from './resolvers/home-posts.resolver';
 import { myPostsResolver } from './resolvers/my-posts.resolver';
 
@@ -15,5 +15,5 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent },
   { path: 'create-post', component: CreatePostComponent, canActivate: [authGuard] },
   { path: 'my-posts', component: MyPostsComponent, canActivate: [authGuard], resolve: { posts: myPostsResolver } },
-  { path: 'pending-posts', component: PendingPostsComponent, canActivate: [authGuard] }
+  { path: 'pending-posts', component: PendingPostsComponent, canActivate: [adminGuard] }
 ];

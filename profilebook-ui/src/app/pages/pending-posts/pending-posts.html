@@ -3,6 +3,7 @@
     <p class="eyebrow">Moderation queue</p>
     <h2 class="section-title">Pending posts</h2>
     <p class="section-copy">Review new submissions here and decide what gets published to the shared feed.</p>
+    <p class="message-banner" *ngIf="message">{{ message }}</p>
   </div>
 
   <div class="post-list" *ngIf="posts.length; else noPendingPosts">
@@ -19,8 +20,8 @@
       <img class="post-image" *ngIf="post.imageUrl" [src]="post.imageUrl" alt="Pending post image">
 
       <div class="action-row">
-        <button class="secondary-button" (click)="approve(post.postId)">Approve</button>
-        <button class="danger-button" (click)="reject(post.postId)">Reject</button>
+        <button class="secondary-button" (click)="approve(post.postId)" [disabled]="busyPostIds.has(post.postId)">Approve</button>
+        <button class="danger-button" (click)="reject(post.postId)" [disabled]="busyPostIds.has(post.postId)">Reject</button>
       </div>
     </article>
   </div>
