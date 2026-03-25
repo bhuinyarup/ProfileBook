@@ -1,0 +1,164 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+body { font-family: Helvetica, Arial, sans-serif; margin: 48px; color: #1f2937; line-height: 1.6; }
+h1 { font-size: 28px; margin: 0 0 18px; color: #111827; }
+h2 { font-size: 20px; margin: 28px 0 10px; color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+h3 { font-size: 15px; margin: 18px 0 8px; color: #111827; }
+p { margin: 0 0 10px; }
+ul { margin: 0 0 14px 20px; }
+li { margin: 0 0 6px; }
+code { font-family: Menlo, monospace; background: #f3f4f6; padding: 2px 4px; border-radius: 4px; }
+</style></head><body>
+<h1>ProfileBook Submission Report</h1>
+<h2>Project Title</h2>
+<p>ProfileBook: A Community Content Sharing and Moderation Platform</p>
+<h2>Submitted On</h2>
+<p>20 March 2026</p>
+<h2>1. Project Overview</h2>
+<p>ProfileBook is a full-stack web application designed to help a community share updates in a moderated and structured way. The platform allows users to register, log in, create posts, and track their own submissions, while administrators can review and approve pending posts before they are published to the public feed.</p>
+<p>The project focuses on combining community interaction with controlled publishing. This makes the platform suitable for student groups, internal communities, clubs, and professional teams that want a cleaner and more trustworthy social sharing experience.</p>
+<h2>2. Objectives</h2>
+<p>The main objectives of the project are:</p>
+<ul>
+<li>To build a secure user authentication and authorization system.</li>
+<li>To allow users to create and manage posts.</li>
+<li>To introduce an approval workflow for published content.</li>
+<li>To provide community engagement features such as likes and comments.</li>
+<li>To improve the user interface so the platform feels more professional and easier to use.</li>
+</ul>
+<h2>3. Technology Stack</h2>
+<h3>Frontend</h3>
+<ul>
+<li>Angular 21</li>
+<li>TypeScript</li>
+<li>HTML and CSS</li>
+</ul>
+<h3>Backend</h3>
+<ul>
+<li>ASP.NET Core Web API</li>
+<li>Entity Framework Core</li>
+<li>SQL Server</li>
+<li>JWT-based authentication</li>
+</ul>
+<h3>Testing and Tooling</h3>
+<ul>
+<li>.NET build tools</li>
+<li>Angular CLI</li>
+<li>TypeScript compiler</li>
+<li>xUnit test project included in the solution</li>
+</ul>
+<h2>4. System Modules</h2>
+<h3>4.1 Authentication Module</h3>
+<p>The authentication module allows users to register and log in securely. JWT tokens are generated after successful login and are used to access protected endpoints. Role-based authorization is used to separate regular users from administrators.</p>
+<h3>4.2 Post Management Module</h3>
+<p>Users can create posts and view their own post history. Posts are initially marked as pending, which supports moderation before content becomes publicly visible.</p>
+<h3>4.3 Moderation Module</h3>
+<p>Administrators can review pending posts and update their status. This ensures that only approved posts appear in the public feed.</p>
+<h3>4.4 Community Feed Module</h3>
+<p>Approved posts are displayed on the home page in a public feed. The feed now includes richer post metadata and engagement indicators.</p>
+<h2>5. Newly Added Features</h2>
+<p>The latest enhancement phase focused on improving user engagement and presentation quality.</p>
+<h3>5.1 Like Feature</h3>
+<p>Users can now like and unlike approved posts. The system tracks total likes per post and also identifies whether the current logged-in user has already liked a specific post. This gives the feed a more interactive and modern user experience.</p>
+<h3>5.2 Comment Feature</h3>
+<p>Users can now add comments to approved posts. Comments are displayed directly within the feed, along with the commenter name, username, and time of posting. Comment counts are also shown on each post card.</p>
+<h3>5.3 Professional Feed Redesign</h3>
+<p>The home page was redesigned to provide a cleaner and more polished appearance. Improvements include:</p>
+<ul>
+<li>Better visual hierarchy for post cards</li>
+<li>Summary metrics for posts, likes, and comments</li>
+<li>Improved spacing, card styling, and button states</li>
+<li>Inline engagement controls</li>
+<li>Clear sign-in prompts for interaction features</li>
+</ul>
+<p>These changes make the application look more professional and suitable for academic demonstration or project submission.</p>
+<h2>6. Backend Enhancements</h2>
+<p>The backend was updated to support the new community interaction features.</p>
+<h3>Implemented improvements</h3>
+<ul>
+<li>Enriched approved post responses with:</li>
+<li>like count</li>
+<li>comment count</li>
+<li>current user like status</li>
+<li>embedded comment data</li>
+<li>Completed comment creation and comment retrieval endpoints</li>
+<li>Improved like toggle responses so the frontend can update counts immediately</li>
+<li>Added validation to prevent empty comments</li>
+</ul>
+<h2>7. Frontend Enhancements</h2>
+<p>The Angular frontend was updated to consume the richer API responses and present them in a more structured interface.</p>
+<h3>Implemented improvements</h3>
+<ul>
+<li>Added typed models for feed posts and comments</li>
+<li>Added like interaction support</li>
+<li>Added comment submission support</li>
+<li>Added inline comment rendering within each post</li>
+<li>Added feedback handling for interaction failures</li>
+<li>Upgraded the feed page with a polished professional layout</li>
+</ul>
+<h2>8. API Endpoints Used</h2>
+<p>The project includes the following important endpoint groups:</p>
+<ul>
+<li>`POST /api/Auth/register`</li>
+<li>`POST /api/Auth/login`</li>
+<li>`POST /api/Posts`</li>
+<li>`GET /api/Posts/approved`</li>
+<li>`GET /api/Posts/mine`</li>
+<li>`GET /api/Posts/pending`</li>
+<li>`PUT /api/Posts/{id}/status`</li>
+<li>`POST /api/Likes/toggle/{postId}`</li>
+<li>`GET /api/Likes/post/{postId}/count`</li>
+<li>`GET /api/Comments/post/{postId}`</li>
+<li>`POST /api/Comments`</li>
+</ul>
+<h2>9. Database Entities</h2>
+<p>The project includes several entities that support the application workflow:</p>
+<ul>
+<li>User</li>
+<li>Post</li>
+<li>Comment</li>
+<li>Like</li>
+<li>Report</li>
+<li>Message</li>
+<li>Group</li>
+<li>GroupMember</li>
+</ul>
+<p>Among these, `Post`, `Comment`, and `Like` are central to the new social engagement flow.</p>
+<h2>10. Validation and Testing</h2>
+<p>The following checks were completed during the enhancement phase:</p>
+<ul>
+<li>Backend build completed successfully using `dotnet build`</li>
+<li>Frontend TypeScript compilation completed successfully using `tsc -p tsconfig.app.json --noEmit`</li>
+</ul>
+<p>Note:</p>
+<p>The Angular production build command started but was terminated by the local environment before a full result was printed. However, the TypeScript application compilation passed successfully, which confirms the main frontend code changes are type-safe.</p>
+<h2>11. Project Outcome</h2>
+<p>The final version of ProfileBook now supports both moderated publishing and lightweight social engagement. Users can share updates, administrators can maintain content quality, and the community can respond through likes and comments in a clean and professional interface.</p>
+<p>This makes the project stronger in both functionality and presentation compared with a basic CRUD-style social posting system.</p>
+<h2>12. Conclusion</h2>
+<p>ProfileBook demonstrates the development of a complete web application using Angular and ASP.NET Core with authentication, moderation, and community interaction features. The newly added likes, comments, and professional feed design improve usability, engagement, and overall project quality.</p>
+<p>The project is suitable for academic submission as it reflects:</p>
+<ul>
+<li>full-stack development</li>
+<li>secure authentication</li>
+<li>role-based access control</li>
+<li>database integration</li>
+<li>API development</li>
+<li>frontend and backend coordination</li>
+<li>UI/UX improvement</li>
+</ul>
+<h2>13. Future Improvements</h2>
+<p>Possible future enhancements include:</p>
+<ul>
+<li>notification support for likes and comments</li>
+<li>profile pages for users</li>
+<li>post editing and deletion</li>
+<li>image upload instead of URL-only images</li>
+<li>comment moderation</li>
+<li>pagination and search in the feed</li>
+<li>admin analytics dashboard</li>
+</ul>
+<h2>14. Submission Note</h2>
+<p>This report is prepared as a concise academic submission document for the current state of the ProfileBook project and includes the latest implemented improvements.</p>
+</body></html>
